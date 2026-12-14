@@ -7,41 +7,44 @@ const SUPABASE_URL = "https://mlurmdcnxmwyhtwgekyl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_2axCO6x95mT501Ju80czZA_h9CJW1uB";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// DATA JADWAL KULIAH
-let jadwalKuliah = JSON.parse(localStorage.getItem("jadwalLecora")) || [
-    {
-        id: 1,
-        hari: "Senin",
-        waktu: "08.00 - 09.40",
-        mataKuliah: "Psikologi Manajemen",
-        kelas: "MPI 3E",
-        ruang: "Ruang 204"
-    },
-    {
-        id: 2,
-        hari: "Selasa",
-        waktu: "10.00 - 11.40",
-        mataKuliah: "Manajemen Pendidikan Islam",
-        kelas: "MPI 3E",
-        ruang: "Ruang 202"
-    },
-    {
-        id: 3,
-        hari: "Rabu",
-        waktu: "08.00 - 09.40",
-        mataKuliah: "Perencanaan Pendidikan",
-        kelas: "MPI 3E",
-        ruang: "Ruang 203"
+// DATA JADWAL & NOTIFIKASI DARI SUPABASE
+let jadwalKuliah = [];
+let daftarNotifikasi = [];
+
+async function muatDataDariSupabase() {
+    const { data: dataJadwal, error: errJadwal } = await supabaseClient
+        .from("jadwal_kuliah")
+        .select("*")
+        .order("id", { ascending: true });
+
+    if (errJadwal) {
+        console.error("Gagal memuat jadwal:", errJadwal.message);
+    } else {
+        jadwalKuliah = (dataJadwal || []).map(item => ({
+            id: item.id,
+            mataKuliah: item.mata_kuliah,
+            kelas: item.kelas,
+            hari: item.hari,
+            waktu: item.waktu,
+            ruang: item.ruang
+        }));
     }
-];
 
-let daftarNotifikasi =
-    JSON.parse(localStorage.getItem("notifikasiLecora")) || [];
+    const { data: dataNotif, error: errNotif } = await supabaseClient
+        .from("notifikasi_jadwal")
+        .select("*")
+        .order("id", { ascending: false });
 
-// SIMPAN DATA
-function simpanData() {
-    localStorage.setItem("jadwalLecora", JSON.stringify(jadwalKuliah));
-    localStorage.setItem("notifikasiLecora", JSON.stringify(daftarNotifikasi));
+    if (errNotif) {
+        console.error("Gagal memuat notifikasi:", errNotif.message);
+    } else {
+        daftarNotifikasi = (dataNotif || []).map(n => n.pesan);
+    }
+
+    tampilkanJadwal();
+    tampilkanJadwalAdmin();
+    tampilkanNotifikasi();
+    hitungJadwalHariIni();
 }
 
 // PINDAH HALAMAN SIDEBAR
@@ -193,34 +196,39 @@ function tampilkanNotifikasi() {
     tampilkanRingkasan();
 }
 
-// TAMBAH JADWAL
-document.getElementById("form-jadwal").addEventListener("submit", function(event) {
+// TAMBAH JADWAL KE SUPABASE
+document.getElementById("form-jadwal").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const jadwalBaru = {
-        id: Date.now(),
-        mataKuliah: document.getElementById("mata-kuliah").value,
-        kelas: document.getElementById("nama-kelas").value,
-        hari: document.getElementById("hari").value,
-        waktu: document.getElementById("waktu").value,
-        ruang: document.getElementById("ruang").value
-    };
+    const mataKuliah = document.getElementById("mata-kuliah").value.trim();
+    const kelas = document.getElementById("nama-kelas").value.trim();
+    const hari = document.getElementById("hari").value;
+    const waktu = document.getElementById("waktu").value.trim();
+    const ruang = document.getElementById("ruang").value.trim();
 
-    jadwalKuliah.push(jadwalBaru);
+    const { error } = await supabaseClient
+        .from("jadwal_kuliah")
+        .insert([{
+            mata_kuliah: mataKuliah,
+            kelas: kelas,
+            hari: hari,
+            waktu: waktu,
+            ruang: ruang
+        }]);
 
-    simpanData();
-    tampilkanJadwal();
-    tampilkanJadwalAdmin();
+    if (error) {
+        alert("Gagal menambahkan jadwal: " + error.message);
+        return;
+    }
 
     this.reset();
-
+    await muatDataDariSupabase();
     alert("Jadwal berhasil ditambahkan! 💗");
 });
 
-// EDIT JADWAL
-function editJadwal(id) {
+// EDIT JADWAL DI SUPABASE + KIRIM NOTIFIKASI
+async function editJadwal(id) {
     const jadwal = jadwalKuliah.find(item => item.id === id);
-
     if (!jadwal) return;
 
     const hariBaru = prompt("Masukkan hari baru:", jadwal.hari);
@@ -229,33 +237,50 @@ function editJadwal(id) {
     const waktuBaru = prompt("Masukkan waktu baru:", jadwal.waktu);
     if (waktuBaru === null || waktuBaru.trim() === "") return;
 
-    const perubahan =
-        `${jadwal.mataKuliah} (${jadwal.kelas}) berubah dari ${jadwal.hari}, ${jadwal.waktu} menjadi ${hariBaru}, ${waktuBaru}.`;
+    const pesanPerubahan =
+        `${jadwal.mataKuliah} (${jadwal.kelas}) berubah dari ${jadwal.hari}, ${jadwal.waktu} menjadi ${hariBaru.trim()}, ${waktuBaru.trim()}.`;
 
-    jadwal.hari = hariBaru;
-    jadwal.waktu = waktuBaru;
+    const { error: updateError } = await supabaseClient
+        .from("jadwal_kuliah")
+        .update({
+            hari: hariBaru.trim(),
+            waktu: waktuBaru.trim()
+        })
+        .eq("id", id);
 
-    daftarNotifikasi.unshift(perubahan);
+    if (updateError) {
+        alert("Gagal memperbarui jadwal: " + updateError.message);
+        return;
+    }
 
-    simpanData();
-    tampilkanJadwal();
-    tampilkanJadwalAdmin();
-    tampilkanNotifikasi();
+    const { error: notifError } = await supabaseClient
+        .from("notifikasi_jadwal")
+        .insert([{ pesan: pesanPerubahan }]);
 
+    if (notifError) {
+        console.error("Gagal menyimpan notifikasi:", notifError.message);
+    }
+
+    await muatDataDariSupabase();
     alert("Jadwal berhasil diperbarui! 💗");
 }
 
-// HAPUS JADWAL
-function hapusJadwal(id) {
+// HAPUS JADWAL DI SUPABASE
+async function hapusJadwal(id) {
     const yakin = confirm("Yakin ingin menghapus jadwal ini?");
     if (!yakin) return;
 
-    jadwalKuliah = jadwalKuliah.filter(item => item.id !== id);
+    const { error } = await supabaseClient
+        .from("jadwal_kuliah")
+        .delete()
+        .eq("id", id);
 
-    simpanData();
-    tampilkanJadwal();
-    tampilkanJadwalAdmin();
+    if (error) {
+        alert("Gagal menghapus jadwal: " + error.message);
+        return;
+    }
 
+    await muatDataDariSupabase();
     alert("Jadwal berhasil dihapus! 💗");
 }
 
@@ -375,10 +400,7 @@ function bukaDashboard(halaman) {
         sapaan.textContent = "Halo, " + penggunaAktif.nama + "! 🎀";
     }
 
-    tampilkanJadwal();
-    tampilkanJadwalAdmin();
-    tampilkanNotifikasi();
-    hitungJadwalHariIni();
+    muatDataDariSupabase();
 }
 
 // LOGIN (CEK KE SUPABASE)
