@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecora - Lecture Organizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🎀</span>
+            <div>
+                <h2>Lecora</h2>
+                <small>LECTURE ORGANIZER</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+
+        <button class="nav-button active" onclick="tampilkanHalaman('mahasiswa', this)">
+            🏠 Dashboard Mahasiswa
+        </button>
+
+        <button class="nav-button" onclick="tampilkanHalaman('admin', this)">
+            🖥️ Dashboard Admin
+        </button>
+
+        <div class="profile-menu">
+            <button onclick="tampilkanProfil()">👤 Profil Saya</button>
+            <button onclick="logoutLecora()">🚪 Logout</button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">🌷</div>
+                <div>
+                    <strong>Lecora App</strong>
+                    <small>Campus Schedule</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="top-label">LECTURE ORGANIZER</p>
+                <h1>Welcome to Lecora! 💗</h1>
+            </div>
+            <div class="clock-card">
+                <div id="jam-digital">00:00:00</div>
+                <div id="tanggal-digital">Memuat tanggal...</div>
+            </div>
+            <div class="quick-info">
+                <div>🌸</div>
+                <p>Have a lovely day!</p>
+                <small>Semangat menjalani perkuliahan hari ini.</small>
+            </div>
+            <div class="today-card">
+                <div class="today-icon">📚</div>
+                <div>
+                    <p>Jadwal Hari Ini</p>
+                    <h3 id="jumlah-hari-ini">0 Jadwal</h3>
+                    <small>Semangat mengikuti perkuliahan! 💗</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- HALAMAN MAHASISWA -->
+        <section id="halaman-mahasiswa">
+
+            <div class="welcome-card">
+                <div>
+                    <p>WELCOME TO LECORA ✨</p>
+                    <h2 id="sapaan-pengguna">Halo, Mahasiswa!</h2>
+                    <span>Senang melihatmu kembali. Yuk, atur jadwal kuliahmu!</span>
+                </div>
+                <div class="welcome-decoration">🎀</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Jadwal Kuliah</h2>
+                    <p>Daftar kegiatan perkuliahan MPI 3E</p>
+                </div>
+            </div>
+
+            <div class="student-overview">
+                <div class="student-schedule">
+                    <div class="weekly-schedule">
+                        <div class="weekly-header">
+                            <h2>🌷 Jadwal Kuliah Mingguan</h2>
+                            <p>Jadwal perkuliahan mahasiswa MPI 3E</p>
+                        </div>
+
+                        <div id="jadwal-list" class="schedule-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-heading notification-heading">
+                <div>
+                    <h2>🔔 Pemberitahuan</h2>
+                    <p>Informasi perubahan jadwal kuliah</p>
+                </div>
+            </div>
+
+            <div id="notifikasi-list" class="notification-list"></div>
+
+        </section>
+
+        <!-- HALAMAN ADMIN -->
+        <section id="halaman-admin" style="display:none;">
+
+            <div class="welcome-card admin-welcome">
+                <div>
+                    <p>ADMIN PANEL ✨</p>
+                    <h2>Kelola Jadwal Kuliah</h2>
+                    <span>Atur informasi perkuliahan dengan mudah.</span>
+                </div>
+                <div class="welcome-decoration">💻</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>📚</span>
+                    <p>Total Jadwal</p>
+                    <h2 id="total-jadwal">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>🔔</span>
+                    <p>Total Notifikasi</p>
+                    <h2 id="total-notifikasi">0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Tambah Jadwal Baru</h2>
+                    <p>Masukkan informasi perkuliahan</p>
+                </div>
+            </div>
+
+            <form id="form-jadwal" class="schedule-form">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Mata Kuliah</label>
+                        <input type="text" id="mata-kuliah" placeholder="Nama mata kuliah" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Kelas</label>
+                        <input type="text" id="nama-kelas" placeholder="Contoh: MPI 3E" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hari</label>
+                        <select id="hari" required>
+                            <option value="">Pilih hari</option>
+                            <option>Senin</option>
+                            <option>Selasa</option>
+                            <option>Rabu</option>
+                            <option>Kamis</option>
+                            <option>Jumat</option>
+                            <option>Sabtu</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Waktu</label>
+                        <input type="text" id="waktu" placeholder="08.00 - 09.40" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Ruangan</label>
+                        <input type="text" id="ruang" placeholder="Contoh: Ruang 204" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    + Tambahkan Jadwal
+                </button>
+            </form>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Jadwal</h2>
+                    <p>Kelola jadwal perkuliahan mahasiswa</p>
+                </div>
+            </div>
+
+            <div id="admin-jadwal-list" class="schedule-grid"></div>
+
+        </section>
+
+        <!-- HALAMAN PROFIL -->
+        <section id="halaman-profil" style="display:none;">
+
+            <div class="welcome-card">
+                <div>
+                    <p>MY PROFILE ✨</p>
+                    <h2>Profil Akun Lecora</h2>
+                    <span>Informasi akun pengguna Lecora.</span>
+                </div>
+                <div class="welcome-decoration">🌷</div>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-header">
+                    <div class="profile-avatar">🎀</div>
+                    <h2 id="profil-nama">Nama Pengguna</h2>
+                    <p id="profil-role">Mahasiswa MPI 3E</p>
+                    <span class="profile-status">✦ Akun Lecora</span>
+                </div>
+
+                <div class="profile-info">
+
+                    <div class="profile-detail">
+                        <span>📧 Email</span>
+                        <strong id="profil-email">-</strong>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>🎓 Kelas / Jabatan</span>
+                        <strong id="profil-keterangan">-</strong>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>🏫 Program Studi</span>
+                        <strong>Manajemen Pendidikan Islam</strong>
+                    </div>
+
+                </div>
+
+                <button class="submit-button" onclick="editProfil()">
+                    ✏️ Edit Profil
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Made with 💗 by Lecora | Your Campus Schedule, Organized.
+        </footer>
+
+    </main>
+</div>
+
+<!-- HALAMAN LOGIN -->
+<div id="halaman-login" class="login-page">
+    <div class="login-container">
+
+        <div class="login-intro">
+            <div class="login-logo">🎀</div>
+            <h1>Lecora</h1>
+            <p class="login-subtitle">LECTURE ORGANIZER</p>
+
+            <h2>Kelola Jadwal Kuliah Jadi Lebih Mudah!</h2>
+
+            <p class="login-description">
+                Lecora adalah aplikasi pengelola jadwal perkuliahan
+                mahasiswa yang membantu mengatur jadwal, memantau
+                perubahan, dan mendapatkan informasi perkuliahan
+                dengan mudah.
+            </p>
+
+            <div class="login-decoration">🌷 ✨ 📚</div>
+        </div>
+
+        <div class="login-card">
+            <h2>Welcome Back! 💗</h2>
+            <p class="login-welcome">
+                Silakan login untuk melanjutkan.
+            </p>
+
+            <form id="form-login">
+                <label>Email</label>
+                <input type="email" id="email-login"
+                    placeholder="Masukkan email kamu" required>
+
+                <label>Password</label>
+                <input type="password" id="password-login"
+                    placeholder="Masukkan password" required>
+
+                <label>Masuk sebagai</label>
+                <select id="role-login" required>
+                    <option value="">Pilih akun</option>
+                    <option value="admin">Admin</option>
+                    <option value="mahasiswa">Mahasiswa</option>
+                </select>
+
+                <button type="submit">LOGIN 💗</button>
+
+                <p class="register-text">
+                    Belum punya akun?
+                    <a href="#" onclick="tampilkanDaftar(); return false;">
+                        Daftar di sini
+                    </a>
+                </p>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<!-- HALAMAN DAFTAR -->
+<div id="halaman-daftar" class="login-page" style="display:none;">
+    <div class="login-card">
+        <div class="login-logo">🌷</div>
+        <h1>Buat Akun Lecora!</h1>
+        <p>Daftar sebagai mahasiswa MPI 3E</p>
+
+        <form id="form-daftar">
+            <label>Nama Lengkap</label>
+            <select id="nama-daftar" required>
+                <option value="">Pilih nama kamu</option>
+            </select>
+
+            <label>Email</label>
+            <input type="email" id="email-daftar" placeholder="Masukkan email aktif" required>
+
+            <label>Password</label>
+            <input type="password" id="password-daftar" placeholder="Buat password" required>
+
+            <label>Konfirmasi Password</label>
+            <input type="password" id="konfirmasi-password" placeholder="Ulangi password" required>
+
+            <button type="submit">DAFTAR 💗</button>
+        </form>
+
+        <p class="register-text">Sudah punya akun?
+            <a href="#" onclick="tampilkanLogin(); return false;">Login di sini</a>
+        </p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./script.js"></script>
+</body>
+</html>
