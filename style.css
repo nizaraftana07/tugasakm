@@ -1,19 +1,19 @@
 /* ===================================
-   LECORA - GLASSY STYLE.CSS ✨🎀
+   LECORA - SOFT PINK & WHITE GLASS CSS 🎀✨
    =================================== */
 
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.58);
-    --glass-bg-strong: rgba(255, 255, 255, 0.74);
-    --glass-soft: rgba(255, 228, 240, 0.55);
-    --glass-border: rgba(255, 255, 255, 0.75);
-    --glass-border-pink: rgba(232, 108, 163, 0.25);
-    --glass-shadow: 0 12px 32px rgba(190, 68, 124, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --bg-soft-pink: #ffdce9;
+    --white-glass: rgba(255, 255, 255, 0.62);
+    --white-glass-strong: rgba(255, 255, 255, 0.78);
+    --white-glass-soft: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.85);
+    --glass-shadow: 0 10px 28px rgba(214, 92, 145, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     --pink-primary: #e86ca3;
     --pink-dark: #c4437c;
-    --text-main: #2e1d26;
-    --text-muted: #6e5362;
-    --blur-amount: blur(16px);
+    --text-main: #2f1e27;
+    --text-muted: #705564;
+    --blur-amount: blur(14px);
     --radius-lg: 22px;
     --radius-md: 16px;
     --radius-sm: 11px;
@@ -33,13 +33,12 @@ body {
     color: var(--text-main);
     font-family: "Poppins", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.5;
-    background-color: #ffe8f1;
+    background-color: var(--bg-soft-pink);
     background-image:
-        radial-gradient(circle at 12% 15%, rgba(255, 168, 208, 0.75) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(214, 194, 255, 0.72) 0%, transparent 45%),
-        radial-gradient(circle at 78% 82%, rgba(255, 204, 226, 0.8) 0%, transparent 45%),
-        radial-gradient(circle at 22% 85%, rgba(196, 236, 255, 0.65) 0%, transparent 42%),
-        linear-gradient(135deg, #fff2f7 0%, #f8efff 55%, #fff6fa 100%);
+        radial-gradient(circle at 15% 15%, rgba(255, 198, 221, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(255, 214, 231, 0.95) 0%, transparent 48%),
+        radial-gradient(circle at 75% 85%, rgba(252, 184, 212, 0.72) 0%, transparent 45%),
+        linear-gradient(135deg, #ffe6f0 0%, #ffd6e6 55%, #ffe9f2 100%);
     background-attachment: fixed;
 }
 
@@ -51,15 +50,6 @@ a {
 
 a:hover {
     text-decoration: underline;
-}
-
-/* Helper efek kaca */
-.glass-panel {
-    background: var(--glass-bg);
-    backdrop-filter: var(--blur-amount);
-    -webkit-backdrop-filter: var(--blur-amount);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
 }
 
 /* ===================================
@@ -75,11 +65,11 @@ a:hover {
 .sidebar {
     width: 270px;
     flex-shrink: 0;
-    background: var(--glass-bg-strong);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: var(--white-glass-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-right: 1px solid var(--glass-border);
-    box-shadow: 4px 0 24px rgba(190, 68, 124, 0.06);
+    box-shadow: 4px 0 24px rgba(214, 92, 145, 0.06);
     padding: 22px 18px;
     display: flex;
     flex-direction: column;
@@ -92,9 +82,9 @@ a:hover {
     gap: 12px;
     padding: 12px 14px;
     border-radius: var(--radius-md);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(255, 214, 232, 0.55));
+    background: var(--white-glass);
     border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .brand-icon {
@@ -129,7 +119,7 @@ a:hover {
     padding: 12px 14px;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.35);
+    background: var(--white-glass-soft);
     color: var(--text-main);
     font-size: 0.94rem;
     font-weight: 500;
@@ -138,18 +128,17 @@ a:hover {
 }
 
 .nav-button:hover {
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--white-glass-strong);
     border-color: var(--glass-border);
     color: var(--pink-dark);
-    transform: translateX(2px);
 }
 
 .nav-button.active {
-    background: linear-gradient(135deg, rgba(244, 128, 179, 0.92), rgba(218, 82, 143, 0.92));
+    background: linear-gradient(135deg, #f38ab8, #e05d97);
     color: #ffffff;
     font-weight: 600;
-    border-color: rgba(255, 255, 255, 0.5);
-    box-shadow: 0 8px 20px rgba(218, 82, 143, 0.28);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 20px rgba(224, 93, 151, 0.26);
 }
 
 .profile-menu {
@@ -157,7 +146,7 @@ a:hover {
     flex-direction: column;
     gap: 8px;
     padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.65);
+    border-top: 1px solid rgba(255, 255, 255, 0.75);
 }
 
 .profile-menu button {
@@ -166,9 +155,7 @@ a:hover {
     padding: 10px 14px;
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.48);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--white-glass);
     color: var(--text-main);
     font-size: 0.9rem;
     cursor: pointer;
@@ -176,14 +163,14 @@ a:hover {
 }
 
 .profile-menu button:hover {
-    background: rgba(255, 255, 255, 0.82);
+    background: var(--white-glass-strong);
     color: var(--pink-dark);
 }
 
 .sidebar-bottom {
     margin-top: auto;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.65);
+    border-top: 1px solid rgba(255, 255, 255, 0.75);
 }
 
 .profile {
@@ -192,7 +179,7 @@ a:hover {
     gap: 10px;
     padding: 10px 12px;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.52);
+    background: var(--white-glass);
     border: 1px solid var(--glass-border);
 }
 
@@ -200,7 +187,7 @@ a:hover {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: rgba(255, 232, 242, 0.85);
+    background: var(--white-glass-strong);
     border: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
@@ -238,7 +225,12 @@ a:hover {
 }
 
 .topbar > div:first-child {
-    padding: 6px 4px;
+    background: var(--white-glass-soft);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
 }
 
 .top-label {
@@ -250,14 +242,14 @@ a:hover {
 }
 
 .topbar h1 {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     line-height: 1.25;
 }
 
 .clock-card,
 .quick-info,
 .today-card {
-    background: var(--glass-bg);
+    background: var(--white-glass);
     backdrop-filter: var(--blur-amount);
     -webkit-backdrop-filter: var(--blur-amount);
     border: 1px solid var(--glass-border);
@@ -303,7 +295,7 @@ a:hover {
 
 .today-icon {
     font-size: 1.5rem;
-    background: rgba(255, 255, 255, 0.7);
+    background: var(--white-glass-strong);
     border: 1px solid var(--glass-border);
     width: 44px;
     height: 44px;
@@ -334,14 +326,9 @@ a:hover {
    =================================== */
 
 .welcome-card {
-    background: linear-gradient(
-        125deg,
-        rgba(255, 255, 255, 0.74) 0%,
-        rgba(255, 224, 238, 0.62) 60%,
-        rgba(235, 222, 255, 0.55) 100%
-    );
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: var(--white-glass-strong);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
     padding: 22px 26px;
@@ -374,11 +361,16 @@ a:hover {
 .welcome-decoration {
     font-size: 2.4rem;
     flex-shrink: 0;
-    filter: drop-shadow(0 6px 12px rgba(218, 82, 143, 0.18));
 }
 
 .section-heading {
     margin: 22px 0 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--white-glass-soft);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
 }
 
 .section-heading h2 {
@@ -395,7 +387,7 @@ a:hover {
    =================================== */
 
 .weekly-schedule {
-    background: var(--glass-bg);
+    background: var(--white-glass);
     backdrop-filter: var(--blur-amount);
     -webkit-backdrop-filter: var(--blur-amount);
     border: 1px solid var(--glass-border);
@@ -424,9 +416,9 @@ a:hover {
 }
 
 .day-schedule {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--white-glass-soft);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-md);
     padding: 14px;
@@ -438,7 +430,7 @@ a:hover {
     color: var(--pink-dark);
     margin-bottom: 10px;
     padding-bottom: 6px;
-    border-bottom: 1px solid rgba(232, 108, 163, 0.18);
+    border-bottom: 1px solid rgba(232, 108, 163, 0.2);
 }
 
 .day-courses {
@@ -448,13 +440,13 @@ a:hover {
 }
 
 .menu-card {
-    background: rgba(255, 255, 255, 0.68);
+    background: var(--white-glass-strong);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-md);
     padding: 14px 16px;
-    box-shadow: 0 8px 20px rgba(190, 68, 124, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 18px rgba(214, 92, 145, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     min-width: 0;
     overflow-wrap: anywhere;
     transition: transform 0.2s ease, background 0.2s ease;
@@ -462,7 +454,7 @@ a:hover {
 
 .menu-card:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.88);
 }
 
 .menu-card h3 {
@@ -483,7 +475,7 @@ a:hover {
     padding: 7px 12px;
     border: 1px solid var(--glass-border);
     border-radius: 8px;
-    background: rgba(255, 224, 238, 0.75);
+    background: rgba(255, 232, 242, 0.85);
     color: var(--pink-dark);
     font-size: 0.84rem;
     font-weight: 600;
@@ -521,7 +513,7 @@ a:hover {
 }
 
 .stat-card {
-    background: var(--glass-bg);
+    background: var(--white-glass);
     backdrop-filter: var(--blur-amount);
     -webkit-backdrop-filter: var(--blur-amount);
     border: 1px solid var(--glass-border);
@@ -547,7 +539,7 @@ a:hover {
 }
 
 .schedule-form {
-    background: var(--glass-bg);
+    background: var(--white-glass);
     backdrop-filter: var(--blur-amount);
     -webkit-backdrop-filter: var(--blur-amount);
     border: 1px solid var(--glass-border);
@@ -583,11 +575,9 @@ a:hover {
 .form-group select {
     width: 100%;
     padding: 11px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.62);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: var(--white-glass-strong);
     color: var(--text-main);
     font-size: 0.92rem;
     transition: all 0.2s ease;
@@ -597,21 +587,21 @@ a:hover {
 .form-group select:focus {
     outline: none;
     border-color: var(--pink-primary);
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 0 0 3px rgba(232, 108, 163, 0.16);
 }
 
 .submit-button {
     width: 100%;
     padding: 12px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: var(--radius-sm);
-    background: linear-gradient(135deg, rgba(244, 128, 179, 0.94), rgba(218, 82, 143, 0.94));
+    background: linear-gradient(135deg, #f38ab8, #e05d97);
     color: #ffffff;
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(218, 82, 143, 0.28);
+    box-shadow: 0 8px 20px rgba(224, 93, 151, 0.26);
     transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
@@ -625,7 +615,7 @@ a:hover {
    =================================== */
 
 .profile-card {
-    background: var(--glass-bg);
+    background: var(--white-glass);
     backdrop-filter: var(--blur-amount);
     -webkit-backdrop-filter: var(--blur-amount);
     border: 1px solid var(--glass-border);
@@ -638,7 +628,7 @@ a:hover {
 .profile-header {
     text-align: center;
     padding-bottom: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.75);
     margin-bottom: 18px;
 }
 
@@ -647,13 +637,12 @@ a:hover {
     height: 68px;
     margin: 0 auto 10px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--white-glass-strong);
     border: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .profile-header h2 {
@@ -670,7 +659,7 @@ a:hover {
     display: inline-block;
     padding: 4px 12px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--white-glass-strong);
     border: 1px solid var(--glass-border);
     color: var(--pink-dark);
     font-size: 0.8rem;
@@ -690,7 +679,7 @@ a:hover {
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.55);
+    background: var(--white-glass-strong);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-sm);
     font-size: 0.9rem;
@@ -726,9 +715,9 @@ a:hover {
 .login-intro {
     padding: 22px;
     border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.42);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: var(--white-glass);
+    backdrop-filter: var(--blur-amount);
+    -webkit-backdrop-filter: var(--blur-amount);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
 }
@@ -770,9 +759,9 @@ a:hover {
     width: 100%;
     max-width: 440px;
     margin: 0 auto;
-    background: var(--glass-bg-strong);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: var(--white-glass-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
     padding: 26px 24px;
@@ -808,11 +797,9 @@ a:hover {
 .login-card select {
     width: 100%;
     padding: 11px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.82);
     color: var(--text-main);
     font-size: 0.92rem;
     transition: all 0.2s ease;
@@ -822,7 +809,7 @@ a:hover {
 .login-card select:focus {
     outline: none;
     border-color: var(--pink-primary);
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 0 0 3px rgba(232, 108, 163, 0.16);
 }
 
@@ -830,14 +817,14 @@ a:hover {
     width: 100%;
     margin-top: 10px;
     padding: 12px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: var(--radius-sm);
-    background: linear-gradient(135deg, rgba(244, 128, 179, 0.94), rgba(218, 82, 143, 0.94));
+    background: linear-gradient(135deg, #f38ab8, #e05d97);
     color: #ffffff;
     font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(218, 82, 143, 0.28);
+    box-shadow: 0 8px 20px rgba(224, 93, 151, 0.26);
 }
 
 .login-card button[type="submit"]:hover {
@@ -855,9 +842,9 @@ footer {
     margin-top: 32px;
     padding: 14px 18px;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.42);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--white-glass-soft);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--glass-border);
     text-align: center;
     font-size: 0.85rem;
