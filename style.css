@@ -1,1057 +1,853 @@
+/* ===================================
+   LECORA - STYLE.CSS 🎀
+   =================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+:root {
+    --bg-main: #fff7fa;
+    --bg-card: #ffffff;
+    --bg-soft: #fdebf2;
+    --pink-primary: #e86ca3;
+    --pink-dark: #c74b82;
+    --pink-light: #f9d6e5;
+    --text-main: #35242d;
+    --text-muted: #7c6270;
+    --border-soft: #f3d2e0;
+    --shadow-soft: 0 10px 25px rgba(214, 92, 145, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+}
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
+html,
 body {
-    font-family: 'Poppins', sans-serif;
-    background: #fff7fa;
-    color: #604653;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: "Poppins", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
 }
+
+a {
+    color: var(--pink-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===================================
+   LAYOUT UTAMA (SIDEBAR + MAIN)
+   =================================== */
 
 .app {
     display: none;
     min-height: 100vh;
+    width: 100%;
+    background: var(--bg-main);
 }
-/* SIDEBAR */
+
 .sidebar {
-    width: 255px;
-    min-height: 100vh;
-    background: #ffffff;
-    padding: 28px 18px;
-    border-right: 1px solid #f8e5ed;
+    width: 265px;
+    flex-shrink: 0;
+    background: var(--bg-card);
+    border-right: 1px solid var(--border-soft);
+    padding: 22px 18px;
     display: flex;
     flex-direction: column;
-    flex-shrink: 0;
+    gap: 14px;
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 0 10px;
-    margin-bottom: 55px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
 }
 
 .brand-icon {
-    font-size: 35px;
+    font-size: 1.7rem;
+    line-height: 1;
 }
 
 .brand h2 {
-    color: #d86d98;
-    font-size: 25px;
-    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--pink-dark);
+    line-height: 1.2;
 }
 
 .brand small {
-    color: #b98a9e;
-    font-size: 9px;
-    letter-spacing: 1px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
 }
 
 .menu-label {
-    font-size: 10px;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: #c49baa;
-    padding: 0 12px;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 4px 10px 0;
 }
 
 .nav-button {
     width: 100%;
-    border: none;
-    background: transparent;
-    padding: 15px 14px;
-    margin-bottom: 10px;
-    border-radius: 14px;
     text-align: left;
-    font-family: inherit;
-    font-size: 12px;
-    color: #927180;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.94rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.2s ease;
 }
 
-.nav-button:hover,
+.nav-button:hover {
+    background: var(--bg-soft);
+    color: var(--pink-dark);
+}
+
 .nav-button.active {
-    background: #ffe5ef;
-    color: #cf5f8c;
-    font-weight: 700;
+    background: linear-gradient(135deg, #f38ab8, #e05d97);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(224, 93, 151, 0.25);
+}
+
+.profile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-soft);
+}
+
+.profile-menu button {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profile-menu button:hover {
+    background: var(--bg-soft);
+    border-color: var(--pink-light);
+    color: var(--pink-dark);
 }
 
 .sidebar-bottom {
     margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-soft);
 }
 
 .profile {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 15px 10px;
-    background: #fff5f9;
-    border-radius: 15px;
+    gap: 10px;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-main);
 }
 
 .avatar {
-    width: 40px;
-    height: 40px;
-    background: #ffe0eb;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-}
-
-.profile strong,
-.profile small {
-    display: block;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
 }
 
 .profile strong {
-    font-size: 12px;
+    display: block;
+    font-size: 0.9rem;
 }
 
 .profile small {
-    font-size: 10px;
-    color: #b28b9c;
+    color: var(--text-muted);
+    font-size: 0.78rem;
 }
 
-/* MAIN CONTENT */
+/* ===================================
+   KONTEN UTAMA & TOPBAR
+   =================================== */
+
 .main-content {
     flex: 1;
-    padding: 25px 35px;
     min-width: 0;
+    padding: 24px 28px;
 }
 
 .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, minmax(150px, 1fr));
+    gap: 14px;
+    align-items: stretch;
+    margin-bottom: 22px;
 }
 
 .top-label {
-    color: #d77b9e;
-    font-size: 10px;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 5px;
+    letter-spacing: 0.08em;
+    color: var(--pink-dark);
+    margin-bottom: 4px;
 }
 
 .topbar h1 {
-    font-size: 23px;
-    color: #654657;
+    font-size: 1.55rem;
+    line-height: 1.25;
 }
 
-.top-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    background: yellow;
-    border-radius: 15px;
-    font-size: 25px;
-    box-shadow: 0 5px 20px #eecbd8;
+.clock-card,
+.quick-info,
+.today-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-soft);
+    min-width: 0;
 }
 
-/* WELCOME */
-.welcome-card {
-    background: linear-gradient(120deg, #f8c9da, #fce3ec);
-    border-radius: 19px;
-    padding: 22px 25px;
+#jam-digital {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pink-dark);
+    margin-bottom: 2px;
+}
+
+#tanggal-digital {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.quick-info {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 18px #f4d8e2;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.welcome-card h2 {
-    font-size: 19px;
-    color: #75445a;
-    margin-bottom: 6px;
+.quick-info p {
+    font-weight: 600;
+    font-size: 0.92rem;
 }
 
-.welcome-card span {
-    font-size: 11px;
-    color: #986b7e;
+.quick-info small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
 }
 
-.welcome-decoration {
-    font-size: 48px;
-}
-
-.admin-welcome {
-    background: linear-gradient(120deg, #ead8fa, #f7e9ff);
-}
-
-.admin-welcome p {
-    color: #966ab5;
-}
-
-/* SECTION */
-.section-heading {
+.today-card {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin: 30px 0 18px;
-}
-
-.section-heading h2 {
-    font-size: 18px;
-    color: #694657;
-}
-
-.section-heading p {
-    color: #ae8b9a;
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-/* SCHEDULE CARDS */
-.schedule-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 17px;
-}
-
-.menu-card {
-    background: white;
-    padding: 17px;
-    border: 1px solid #f7e3eb;
-    border-radius: 16px;
-    box-shadow: 0 4px 14px #f2dfe7;
-    transition: 0.3s;
-}
-
-
-.menu-card:hover {
-    transform: translateY(-4px);
-}
-
-.menu-card h3 {
-    color: #ce6f96;
-    font-size: 13px;
-    margin-bottom: 10px;
-}
-
-.menu-card p {
-    color: #8c6b7b;
-    font-size: 10px;
-    margin-bottom: 7px;
-}
-
-/* BUTTON */
-.menu-card button {
-    border: none;
-    padding: 9px 13px;
-    border-radius: 9px;
-    margin: 12px 5px 0 0;
-    font-family: inherit;
-    font-size: 11px;
-    cursor: pointer;
-    background: #ffe5ef;
-    color: #c45d87;
-}
-
-.menu-card button:hover {
-    background: #f6c4d8;
-}
-
-/* NOTIFICATION */
-.notification-list {
-    display: grid;
     gap: 12px;
 }
 
-.notification-list .menu-card {
-    border-left: 5px solid #e99abb;
+.today-icon {
+    font-size: 1.5rem;
+    background: var(--bg-soft);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-.notification-heading {
-    margin-top: 40px;
+.today-card p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
 }
 
-/* ADMIN STATS */
+.today-card h3 {
+    font-size: 1.15rem;
+    color: var(--pink-dark);
+}
+
+.today-card small {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+/* ===================================
+   WELCOME CARD & SECTION HEADING
+   =================================== */
+
+.welcome-card {
+    background: linear-gradient(120deg, #ffe3ee 0%, #fff4f8 65%, #ffffff 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 24px;
+}
+
+.welcome-card p {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--pink-dark);
+    margin-bottom: 4px;
+}
+
+.welcome-card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 4px;
+}
+
+.welcome-card span {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.welcome-decoration {
+    font-size: 2.4rem;
+    flex-shrink: 0;
+}
+
+.section-heading {
+    margin: 22px 0 12px;
+}
+
+.section-heading h2 {
+    font-size: 1.2rem;
+}
+
+.section-heading p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* ===================================
+   JADWAL & NOTIFIKASI
+   =================================== */
+
+.weekly-schedule {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+}
+
+.weekly-header {
+    margin-bottom: 16px;
+}
+
+.weekly-header h2 {
+    font-size: 1.15rem;
+}
+
+.weekly-header p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.day-schedule {
+    background: var(--bg-main);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    min-width: 0;
+}
+
+.day-title {
+    font-size: 0.98rem;
+    color: var(--pink-dark);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.day-courses {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: 0 4px 12px rgba(214, 92, 145, 0.05);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.menu-card h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.menu-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.menu-card button {
+    margin-top: 8px;
+    margin-right: 6px;
+    padding: 7px 12px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: var(--bg-soft);
+    color: var(--pink-dark);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-card button:hover {
+    background: var(--pink-primary);
+    color: #ffffff;
+    border-color: var(--pink-primary);
+}
+
+.empty-schedule {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.notification-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+/* ===================================
+   ADMIN & FORM JADWAL
+   =================================== */
+
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 12px;
 }
 
 .stat-card {
-    background: white;
-    padding: 23px;
-    border-radius: 18px;
-    border: 1px solid #f7e3eb;
-    box-shadow: 0 5px 18px #f2dfe7;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
 }
 
 .stat-card span {
-    font-size: 25px;
+    font-size: 1.4rem;
 }
 
 .stat-card p {
-    color: #a78393;
-    font-size: 12px;
-    margin: 10px 0 5px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-top: 6px;
 }
 
 .stat-card h2 {
-    color: #cf6d95;
-    font-size: 25px;
+    font-size: 1.6rem;
+    color: var(--pink-dark);
+    margin-top: 2px;
 }
 
-/* FORM */
 .schedule-form {
-    background: white;
-    border: 1px solid #f7e3eb;
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 5px 18px #f2dfe7;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
 }
 
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 14px;
+    margin-bottom: 16px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
 }
 
 .form-group label {
-    font-size: 12px;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: #795568;
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #f1d6e1;
-    background: #fffafd;
-    border-radius: 11px;
-    outline: none;
-    font-family: inherit;
-    font-size: 12px;
-    color: #765366;
+    padding: 11px 13px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-size: 0.92rem;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-    border-color: #dc8eae;
-    box-shadow: 0 0 0 3px #fceaf1;
-}
-
-.full-width {
-    grid-column: 1 / -1;
+    outline: none;
+    border-color: var(--pink-primary);
+    background: #ffffff;
 }
 
 .submit-button {
-    background: #df86a8;
-    color: white;
+    width: 100%;
+    padding: 12px 18px;
     border: none;
-    border-radius: 12px;
-    padding: 13px 20px;
-    margin-top: 22px;
-    font-family: inherit;
-    font-size: 12px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #f38ab8, #e05d97);
+    color: #ffffff;
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    box-shadow: 0 6px 16px rgba(224, 93, 151, 0.25);
+    transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
 .submit-button:hover {
-    background: #ca6c92;
+    opacity: 0.95;
+    transform: translateY(-1px);
 }
 
-/* FOOTER */
-footer {
+/* ===================================
+   HALAMAN PROFIL
+   =================================== */
+
+.profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    max-width: 640px;
+    box-shadow: var(--shadow-soft);
+}
+
+.profile-header {
     text-align: center;
-    color: #b995a5;
-    font-size: 10px;
-    margin-top: 55px;
-    padding-bottom: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-soft);
+    margin-bottom: 18px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 800px) {
-    .sidebar {
-        width: 190px;
-        padding: 20px 12px;
+.profile-avatar {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.profile-header h2 {
+    font-size: 1.3rem;
+}
+
+.profile-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 2px 0 8px;
+}
+
+.profile-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--pink-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.profile-detail span {
+    color: var(--text-muted);
+}
+
+/* ===================================
+   HALAMAN LOGIN & DAFTAR
+   =================================== */
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top left, #ffe4ef, #fff7fa 60%);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.login-intro {
+    padding: 12px;
+}
+
+.login-logo {
+    font-size: 2.3rem;
+    margin-bottom: 8px;
+}
+
+.login-intro h1 {
+    font-size: 2rem;
+    color: var(--pink-dark);
+}
+
+.login-subtitle {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.login-intro h2 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.login-description {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-bottom: 16px;
+}
+
+.login-decoration {
+    font-size: 1.4rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+.login-card h1,
+.login-card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 4px;
+}
+
+.login-card > p,
+.login-welcome {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-card label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.login-card input,
+.login-card select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-size: 0.92rem;
+}
+
+.login-card input:focus,
+.login-card select:focus {
+    outline: none;
+    border-color: var(--pink-primary);
+    background: #ffffff;
+}
+
+.login-card button[type="submit"] {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #f38ab8, #e05d97);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(224, 93, 151, 0.25);
+}
+
+.login-card button[type="submit"]:hover {
+    opacity: 0.95;
+}
+
+.register-text {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ===================================
+   RESPONSIF TABLET & HP
+   =================================== */
+
+@media (max-width: 960px) {
+    .topbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .main-content {
-        padding: 25px 20px;
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .login-intro {
+        text-align: center;
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .app {
         flex-direction: column;
     }
 
     .sidebar {
         width: 100%;
-        min-height: auto;
-    }
-
-    .brand {
-        margin-bottom: 20px;
-    }
-
-    .sidebar-bottom {
-        display: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding: 16px;
     }
 
     .main-content {
-        padding: 20px 15px;
+        padding: 16px;
+    }
+
+    .topbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .topbar h1 {
+        font-size: 1.35rem;
+    }
+
+    .welcome-card {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-card h2 {
+        font-size: 1.2rem;
     }
 
     .form-grid,
-    .stats-grid {
+    .schedule-grid,
+    .stats-grid,
+    .notification-list {
         grid-template-columns: 1fr;
     }
-}
 
-/* JAM DIGITAL LECORA 🎀 */
-/* JAM DIGITAL MINIMALIS LECORA 🎀 */
-.clock-card {
-    background: #ffffff;
-    padding: 10px 17px;
-    border-radius: 14px;
-    text-align: center;
-    border: 1px solid #f5dce6;
-    box-shadow: 0 4px 15px #f2dfe7;
-    min-width: 145px;
-}
-
-#jam-digital {
-    color: #d4779c;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-#tanggal-digital {
-    color: #a78393;
-    font-size: 9px;
-    margin-top: 4px;
-}
-/* KALENDER MINI LECORA 🎀 */
-.calendar-card {
-    background: white;
-    padding: 15px;
-    width: 100%;
-    border-radius: 18px;
-    border: 1px solid #f7e3eb;
-    box-shadow: 0 4px 15px #f2dfe7;
-}
-
-.calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.calendar-header h2 {
-    font-size: 14px;
-    color: #694657;
-}
-
-.calendar-header p {
-    color: #d77b9e;
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-.calendar-header span {
-    font-size: 22px;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
-    text-align: center;
-}
-
-.calendar-day-name {
-    color: #c47b99;
-    font-size: 9px;
-    font-weight: 700;
-    padding: 5px 0;
-}
-
-.calendar-date {
-    background: #fff5f9;
-    padding: 7px 2px;
-    border-radius: 7px;
-    font-size: 10px;
-    color: #765366;
-}
-
-.calendar-date.today {
-    background: #df86a8;
-    color: white;
-    font-weight: 700;
-}
-
-.calendar-date.empty {
-    background: transparent;
-}
-/* SUSUNAN JADWAL DAN KALENDER */
-.student-overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: 18px;
-    align-items: start;
-}
-
-.student-schedule {
-    min-width: 0;
-}
-
-.calendar-card {
-    margin-top: 0;
-}
-.quick-info {
-    background: linear-gradient(135deg, #fff0f6, #fce4ec);
-    padding: 15px;
-    border-radius: 16px;
-    margin-top: 12px;
-    text-align: center;
-    border: 1px solid #f8d5e3;
-}
-
-.quick-info div {
-    font-size: 24px;
-}
-
-.quick-info p {
-    color: #a95778;
-    font-weight: bold;
-    font-size: 13px;
-    margin: 6px 0;
-}
-
-.quick-info small {
-    color: #9b7182;
-    font-size: 10px;
-}
-/* KARTU JADWAL HARI INI 🎀 */
-.today-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: white;
-    padding: 15px;
-    margin-top: 12px;
-    border-radius: 16px;
-    border: 1px solid #f7dce7;
-    box-shadow: 0 4px 12px #f5e4eb;
-}
-
-.today-icon {
-    font-size: 30px;
-    background: #fff0f6;
-    padding: 10px;
-    border-radius: 12px;
-}
-
-.today-card p {
-    color: #c47796;
-    font-size: 12px;
-}
-
-.today-card h3 {
-    color: #80536a;
-    font-size: 18px;
-    margin: 4px 0;
-}
-
-.today-card small {
-    color: #a88a99;
-    font-size: 10px;
-}
-/* KOTAK PENCARIAN LECORA 🎀 */
-.search-box {
-    margin: 15px 0;
-    width: 100%;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 13px 18px;
-    border: 1px solid #f3c9da;
-    border-radius: 14px;
-    background: #fff7fa;
-    color: #80536a;
-    font-size: 13px;
-    outline: none;
-    box-sizing: border-box;
-    transition: 0.3s;
-}
-
-.search-box input::placeholder {
-    color: #c18da4;
-}
-
-/* LOGIN LECORA 🎀 */
-
-.login-card {
-    width: 100%;
-    max-width: 400px;
-    background: white;
-    padding: 35px;
-    border-radius: 25px;
-    box-shadow: 0 10px 30px rgba(220, 130, 170, 0.15);
-    text-align: center;
-}
-
-.login-logo {
-    font-size: 45px;
-}
-
-.login-card h1 {
-    color: #d77da8;
-    margin-bottom: 5px;
-}
-
-.login-card p {
-    color: #999;
-    margin-bottom: 25px;
-}
-
-.login-card form {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    gap: 10px;
-}
-
-.login-card label {
-    color: #b56b91;
-    font-weight: 600;
-}
-
-.login-card input,
-.login-card select {
-    padding: 13px;
-    border: 1px solid #f1c7dc;
-    border-radius: 12px;
-    outline: none;
-    background: #fffafd;
-}
-
-.login-card button {
-    margin-top: 15px;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #d77da8;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* DASHBOARD TERSEMBUNYI SEBELUM LOGIN */
-.app {
-    display: none;
-}
-.login-page {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    width: 100%;
-    background: linear-gradient(135deg, #ffe4ef, #fff7fa, #fce4ec);
-    padding: 35px 20px;
-    box-sizing: border-box;
-}
-
-.login-card {
-    background: white;
-    padding: 30px;
-    border-radius: 20px;
-    width: 100%;
-    max-width: 400px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-/* PROFIL LECORA 🎀 */
-/* PROFIL LECORA 🎀 */
-.profile-card {
-    max-width: 550px;
-    margin: 30px auto;
-    padding: 30px;
-    background: white;
-    border: 1px solid #f8d6e5;
-    border-radius: 25px;
-    box-shadow: 0 8px 25px rgba(220, 130, 170, 0.12);
-    text-align: center;
-}
-
-.profile-header {
-    padding: 25px 15px;
-    background: linear-gradient(135deg, #fff0f6, #fce4ec);
-    border-radius: 20px;
-    margin-bottom: 22px;
-}
-
-.profile-avatar {
-    width: 95px;
-    height: 95px;
-    margin: 0 auto 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: white;
-    border: 4px solid #f8c9dc;
-    border-radius: 50%;
-    font-size: 42px;
-}
-
-.profile-header h2 {
-    color: #bd668d;
-    margin-bottom: 7px;
-}
-
-.profile-header p {
-    color: #a8758c;
-    margin-bottom: 12px;
-}
-
-.profile-status {
-    display: inline-block;
-    padding: 7px 16px;
-    background: white;
-    color: #bd668d;
-    border-radius: 20px;
-    font-size: 12px;
-}
-
-.profile-info {
-    padding: 20px;
-    background: #fff8fb;
-    border: 1px solid #f8e0ea;
-    border-radius: 18px;
-    text-align: left;
-}
-
-.profile-detail {
-    padding: 13px 5px;
-    border-bottom: 1px solid #f5dce7;
-}
-
-.profile-detail:last-child {
-    border-bottom: none;
-}
-
-.profile-detail span {
-    display: block;
-    color: #bd668d;
-    font-size: 13px;
-    margin-bottom: 7px;
-}
-
-.profile-detail strong {
-    color: #70505e;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.profile-card .submit-button {
-    width: 100%;
-    margin-top: 20px;
-    border-radius: 14px;
-}
-.profile-info strong {
-    color: #70505e;
-    font-size: 14px;
-}
-/* TOMBOL PROFIL DAN LOGOUT */
-.profile-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 18px;
-}
-
-.profile-menu button {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #f8d6e5;
-    border-radius: 13px;
-    background: #fff7fa;
-    color: #bd668d;
-    font-size: 14px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.profile-menu button:hover {
-    background: #fce4ec;
-    padding-left: 20px;
-}
-/* CONTAINER LOGIN LECORA */
-.login-container {
-    width: 100%;
-    max-width: 950px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 35px;
-}
-/* BAGIAN PERKENALAN LECORA */
-.login-intro {
-    padding: 35px;
-    color: #9f5275;
-}
-
-.login-intro .login-logo {
-    width: 75px;
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: white;
-    border-radius: 22px;
-    font-size: 38px;
-    box-shadow: 0 8px 20px rgba(190, 100, 140, 0.12);
-    margin-bottom: 20px;
-}
-
-.login-intro h1 {
-    font-size: 42px;
-    margin: 0;
-    color: #bd668d;
-}
-
-.login-subtitle {
-    letter-spacing: 4px;
-    font-size: 12px;
-    font-weight: bold;
-    color: #d58bab;
-    margin-top: 8px;
-}
-
-.login-intro h2 {
-    font-size: 27px;
-    line-height: 1.4;
-    margin-top: 40px;
-}
-
-.login-description {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #876879;
-}
-
-.login-decoration {
-    margin-top: 25px;
-    font-size: 27px;
-}
-/* KARTU LOGIN LECORA */
-.login-card {
-    width: 100%;
-    padding: 40px 35px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid #f8d6e5;
-    border-radius: 28px;
-    box-shadow: 0 15px 40px rgba(190, 100, 140, 0.15);
-    box-sizing: border-box;
-}
-
-.login-card h2 {
-    color: #bd668d;
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.login-welcome {
-    color: #a98798;
-    font-size: 14px;
-    margin-bottom: 28px;
-}
-/* INPUT LOGIN */
-.login-card label {
-    display: block;
-    color: #a65f7f;
-    font-size: 13px;
-    font-weight: 600;
-    margin: 16px 0 8px;
-}
-
-.login-card input,
-.login-card select {
-    width: 100%;
-    padding: 14px 15px;
-    border: 1px solid #f2cddd;
-    border-radius: 13px;
-    background: #fff8fb;
-    color: #70505e;
-    font-size: 14px;
-    outline: none;
-    box-sizing: border-box;
-}
-
-.login-card input:focus,
-.login-card select:focus {
-    border-color: #d58bab;
-    box-shadow: 0 0 0 3px rgba(213, 139, 171, 0.12);
-}
-/* TOMBOL LOGIN */
-.login-card button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 25px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #e99bbb, #cf78a0);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-card button:hover {
-    background: linear-gradient(135deg, #d982a7, #bd668d);
-    transform: translateY(-2px);
-}
-
-.register-text {
-    text-align: center;
-    color: #a98798;
-    font-size: 13px;
-    margin-top: 22px;
-}
-
-.register-text a {
-    color: #bd668d;
-    font-weight: bold;
-    text-decoration: none;
-}
-/* RESPONSIVE LOGIN LECORA */
-@media (max-width: 768px) {
-
-    .login-container {
-        grid-template-columns: 1fr;
-        max-width: 450px;
-        gap: 15px;
-    }
-
-    .login-intro {
-        padding: 20px 10px;
-        text-align: center;
-    }
-
-    .login-intro .login-logo {
-        margin: 0 auto 15px;
-    }
-
-    .login-intro h1 {
-        font-size: 34px;
-    }
-
-    .login-intro h2 {
-        font-size: 22px;
-        margin-top: 20px;
-    }
-
-    .login-description {
-        font-size: 14px;
-    }
-
-    .login-decoration {
-        margin-top: 15px;
+    .profile-detail {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
     }
 
     .login-card {
-        padding: 30px 25px;
-    }
-}
-
-/* JADWAL MINGGUAN LECORA 🎀 */
-.weekly-schedule {
-    width: 100%;
-    padding: 25px;
-    background: #fffafd;
-    border: 1px solid #f8d6e5;
-    border-radius: 22px;
-    box-sizing: border-box;
-}
-
-.weekly-header {
-    margin-bottom: 22px;
-}
-
-.weekly-header h2 {
-    color: #bd668d;
-    margin-bottom: 7px;
-}
-
-.weekly-header p {
-    color: #a98798;
-    font-size: 14px;
-}
-
-#jadwal-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.day-schedule {
-    padding: 18px;
-    background: white;
-    border: 1px solid #f5dce7;
-    border-radius: 18px;
-}
-
-.day-title {
-    color: #bd668d;
-    margin: 0 0 15px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #f5dce7;
-}
-
-.day-courses {
-    display: grid;
-    gap: 12px;
-}
-
-.day-courses .menu-card {
-    margin: 0;
-    padding: 15px;
-    background: #fff4f8;
-    border: 1px solid #f8d6e5;
-    border-radius: 13px;
-    box-shadow: none;
-}
-
-.empty-schedule {
-    color: #b99aaa;
-    font-size: 13px;
-    margin: 5px 0;
-}
-
-@media (max-width: 650px) {
-    #jadwal-list {
-        grid-template-columns: 1fr;
+        padding: 20px 18px;
     }
 }
